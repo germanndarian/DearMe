@@ -28,7 +28,7 @@ Each note is a real file whose icon is a drawing of the note. So Finder shows it
       <p><b>One panel for every note.</b> The menu bar icon opens a pad of blank notes and every note on your Mac, grouped by the folder it is in. Drag a colour into a Finder window, or click one to write first and place it later.</p>
     </td>
     <td width="50%" valign="top">
-      <img src="screenshots/3-note.png" alt="An open note in a teal colour with a deadline and a checklist of four items, two of them ticked and struck through">
+      <img src="screenshots/3-note.png" alt="An open note in a coral colour of its own with a deadline and a checklist of four items, two of them ticked and struck through">
       <p><b>A sticky window to write in.</b> Double-click a note in Finder and it opens right there. It saves as you type, and its icon in Finder redraws itself.</p>
     </td>
   </tr>

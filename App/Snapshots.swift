@@ -26,8 +26,8 @@ enum Snapshots {
 
         let loose = folder.appendingPathComponent("home/Dear Me Support/Loose")
         let windows: [(String, Note)] = Array(samples.prefix(3)) + [
-            ("teal-own-colour-checklist", Note(text: "Hand in by Fri 15 Jan!\n☑ Outline\n☑ First draft\n☐ References\n☐ Print 2 copies",
-                                               colour: .blue, custom: 0x7fd6c8, tilt: 1)),
+            ("own-colour-checklist", Note(text: "Hand in by Fri 15 Jan!\n☑ Outline\n☑ First draft\n☐ References\n☐ Print 2 copies",
+                                               colour: .orange, custom: 0xffb4a2, tilt: 1)),
         ]
         // Each window shows its file's name as the title, so the files get names a real note would have.
         let titles = ["Read me first", "Deadline", "Ask Lena", "Deadline"]
