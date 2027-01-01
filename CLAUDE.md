@@ -37,7 +37,7 @@ A menu bar app for macOS 26 and later, free and open source, never in the App St
 ## Rules that came from testing
 
 - **A note is saved in place, never replaced.** A "safe save" (temp file, then rename) drops the icon and
-  Finder tags. `NoteFile.write` truncates and rewrites the same file.
+  Finder tags. `NoteFile.write` writes over the same file and then cuts it to length, so it is never empty on the way.
 - **The icon is set in two steps, and both are needed.** `NSWorkspace.setIcon` first, because it is the only
   way found that makes an open Finder window redraw. Then `IconFork.set` writes the same picture again with
   five sizes only, because macOS stores a full set with the large ones twice (about 250 KB a note).

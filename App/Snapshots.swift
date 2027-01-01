@@ -14,7 +14,7 @@ enum Snapshots {
             ("yellow-plain-marker", Note(text: "Final versions only. Drafts go in Old", colour: .yellow, tilt: -2)),
             ("pink-lined-hand", Note(text: "Hand in by Fri 15 Jan!", colour: .pink, paper: .lined, writing: .hand, tilt: 1.5)),
             ("blue-grid-clean", Note(text: "Ask Lena for the stats slides", colour: .blue, paper: .grid, writing: .clean, tilt: -1)),
-            ("green-dots-typed", Note(text: "Sort these on Sunday", colour: .green, paper: .dots, writing: .typed, tilt: 2)),
+            ("pink-dots-typed", Note(text: "Sort these on Sunday", colour: .pink, paper: .dots, writing: .typed, tilt: 2)),
             ("orange-empty", Note(colour: .orange, tilt: 0)),
         ]
         for (name, note) in samples {
@@ -26,16 +26,19 @@ enum Snapshots {
 
         let loose = folder.appendingPathComponent("home/Dear Me Support/Loose")
         let windows: [(String, Note)] = Array(samples.prefix(3)) + [
-            ("teal-own-colour-checklist", Note(text: "Hand in by Fri 15 Jan!\n☑ Outline\n☑ First draft\n☐ References\n☐ Print 2 copies",
-                                               colour: .blue, custom: 0x7fd6c8, tilt: 1)),
+            ("own-colour-checklist", Note(text: "Hand in by Fri 15 Jan!\n☑ Outline\n☑ First draft\n☐ References\n☐ Print 2 copies",
+                                               colour: .orange, custom: 0xffb4a2, tilt: 1)),
         ]
-        for (name, note) in windows {
+        // Each window shows its file's name as the title, so the files get names a real note would have.
+        let titles = ["Read me first", "Deadline", "Ask Lena", "Deadline"]
+        for (index, (name, note)) in windows.enumerated() {
             save(NoteRenderer.bitmap(of: note, pixels: 512), as: "icon-\(name).png", in: folder)
-            let url = folder.appendingPathComponent("Window \(name).dearme")
-            try? FileManager.default.removeItem(at: url)
-            guard (try? NoteFile.write(note, to: url)) != nil, let model = try? NoteModel(url: url, loose: loose) else { continue }
+            let place = folder.appendingPathComponent("window-\(name)", isDirectory: true)
+            try? FileManager.default.removeItem(at: place)
+            guard let url = try? NoteFile.create(note, named: titles[index], in: place),
+                  let model = try? NoteModel(url: url, loose: loose) else { continue }
             picture(of: NoteView(model: model, close: {}), size: NoteView.windowSize, as: "window-\(name).png", in: folder)
-            try? FileManager.default.removeItem(at: url)
+            try? FileManager.default.removeItem(at: place)
         }
 
         // The panel and Settings, over a made-up home folder inside the snapshot folder.

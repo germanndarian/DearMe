@@ -90,8 +90,10 @@ public enum NoteFile {
         if FileManager.default.fileExists(atPath: url.path) {
             let handle = try FileHandle(forWritingTo: url)
             defer { try? handle.close() }
-            try handle.truncate(atOffset: 0)
+            // Written over the old text first and cut to length after, so the file is never empty on the way.
+            try handle.seek(toOffset: 0)
             try handle.write(contentsOf: data)
+            try handle.truncate(atOffset: UInt64(data.count))
         } else {
             try data.write(to: url, options: .withoutOverwriting)
         }
