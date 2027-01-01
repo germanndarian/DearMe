@@ -14,7 +14,7 @@ enum Snapshots {
             ("yellow-plain-marker", Note(text: "Final versions only. Drafts go in Old", colour: .yellow, tilt: -2)),
             ("pink-lined-hand", Note(text: "Hand in by Fri 15 Jan!", colour: .pink, paper: .lined, writing: .hand, tilt: 1.5)),
             ("blue-grid-clean", Note(text: "Ask Lena for the stats slides", colour: .blue, paper: .grid, writing: .clean, tilt: -1)),
-            ("green-dots-typed", Note(text: "Sort these on Sunday", colour: .green, paper: .dots, writing: .typed, tilt: 2)),
+            ("pink-dots-typed", Note(text: "Sort these on Sunday", colour: .pink, paper: .dots, writing: .typed, tilt: 2)),
             ("orange-empty", Note(colour: .orange, tilt: 0)),
         ]
         for (name, note) in samples {

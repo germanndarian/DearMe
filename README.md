@@ -66,10 +66,10 @@ Dear Me runs on macOS 26 or later, natively on Apple silicon and Intel.
 
 ## Good to know
 
-- **The drawn icon lives on the Mac.** It travels with copies, moves, AirDrop and zip files made in Finder. On disks that aren't Mac-formatted, in zip files opened on Windows, and on some cloud drives it can get lost. The note's text is always safe in the file, and Dear Me draws the icon again when you open the note.
+- **The drawn icon lives on the Mac.** It travels with copies, moves, AirDrop and zip files made in Finder. On disks that aren't Mac-formatted, in zip files opened on Windows, and on some cloud drives it can get lost. The note's text stays in the file, and Dear Me draws the icon again when you open the note.
 - **A note weighs about 100 to 150 KB**, nearly all of it the icon.
 - **Finding notes** uses Spotlight, plus a list of the notes Dear Me made or opened itself. A note you copy to a place Spotlight doesn't look in (some external disks) shows up in the panel once you have opened it.
-- **Not built yet:** a right-click "New Sticky Note Here" in Finder and automatic updates.
+- **Updates are manual.** Dear Me doesn't update itself: a new version is a new download from the [releases page](https://github.com/germanndarian/DearMe/releases).
 
 ## Build from source
 
