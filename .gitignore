@@ -1,0 +1,19 @@
+.DS_Store
+
+# Xcode
+xcuserdata/
+DerivedData/
+build/
+*.xcscmblueprint
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Release disk images
+dist/
+
+# Working files from planning, which don't belong in this repo.
+/Dear Me plan.md
+/designs/
+/proof/
