@@ -29,13 +29,16 @@ enum Snapshots {
             ("teal-own-colour-checklist", Note(text: "Hand in by Fri 15 Jan!\n☑ Outline\n☑ First draft\n☐ References\n☐ Print 2 copies",
                                                colour: .blue, custom: 0x7fd6c8, tilt: 1)),
         ]
-        for (name, note) in windows {
+        // Each window shows its file's name as the title, so the files get names a real note would have.
+        let titles = ["Read me first", "Deadline", "Ask Lena", "Deadline"]
+        for (index, (name, note)) in windows.enumerated() {
             save(NoteRenderer.bitmap(of: note, pixels: 512), as: "icon-\(name).png", in: folder)
-            let url = folder.appendingPathComponent("Window \(name).dearme")
-            try? FileManager.default.removeItem(at: url)
-            guard (try? NoteFile.write(note, to: url)) != nil, let model = try? NoteModel(url: url, loose: loose) else { continue }
+            let place = folder.appendingPathComponent("window-\(name)", isDirectory: true)
+            try? FileManager.default.removeItem(at: place)
+            guard let url = try? NoteFile.create(note, named: titles[index], in: place),
+                  let model = try? NoteModel(url: url, loose: loose) else { continue }
             picture(of: NoteView(model: model, close: {}), size: NoteView.windowSize, as: "window-\(name).png", in: folder)
-            try? FileManager.default.removeItem(at: url)
+            try? FileManager.default.removeItem(at: place)
         }
 
         // The panel and Settings, over a made-up home folder inside the snapshot folder.
